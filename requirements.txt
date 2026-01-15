@@ -1,0 +1,21 @@
+# 核心框架
+streamlit>=1.28.0
+langchain>=0.1.0
+langchain-community>=0.0.20
+langgraph>=0.0.20
+
+# 数据库与向量存储
+chromadb>=0.4.0
+pysqlite3-binary>=0.5.0  # 必须在 sqlite3 之前导入，代码中有 hack
+
+# 文档加载与处理
+pypdf>=3.0.0
+docx2txt>=0.8.0
+duckduckgo-search>=3.0.0
+
+# 模型与嵌入 (智谱 AI)
+zhipuai>=1.0.0  # 提供 ZhipuAIEmbeddings 和 ChatZhipuAI 的底层支持
+
+# 辅助工具
+tiktoken>=0.5.0
+pydantic>=2.0.0
