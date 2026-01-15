@@ -43,7 +43,7 @@ flowchart TD
 ```
 
 ### Self-RAG 评估机制详解
-系统的核心创新在于 `Grader Agent`，它使用**结构化输出（Structured Output）** 对检索文档进行严格评估，评估结果直接决定后续流程走向：
+系统的创新在于 `Grader Agent`，它使用**结构化输出（Structured Output）** 对检索文档进行严格评估，评估结果直接决定后续流程走向：
 
 | 字段    | 说明                                                                 |
 |---------|----------------------------------------------------------------------|
@@ -131,7 +131,7 @@ streamlit run app.py
 
 ## 📁 项目结构
 ```
-your-project/
+my-project/
 ├── app.py                      # 主应用（Streamlit + LangGraph 核心逻辑）
 ├── requirements.txt            # Python 依赖清单（一键安装）
 ├── README.md                   # 项目说明文档（本文件）
@@ -172,7 +172,7 @@ your-project/
 └─ 澄清分支：Clarifier 追问用户 → 返回引导结果
 ```
 
-### 容错机制（工程亮点）
+### 容错机制
 - 网络超时：Web Search 失败时自动记录日志，降级为本地检索
 - 评分异常：Grader 输出异常时，默认切换至网络搜索
 - 文档为空：无匹配文档时，自动触发网络搜索兜底
@@ -187,15 +187,6 @@ your-project/
 | Retriever K    | 3      | 复杂问题调大（4-5）| 越多覆盖信息全，越少噪音低   |
 | Temperature    | 0.0    | 非事实类问题可调至0.3   | 越高创造性强，越低准确性高   |
 
----
-
-## 🚧 开发路线图
-- [ ] 异步优化：实现多智能体并行执行，提升响应速度
-- [ ] 持久化存储：对话历史/检索结果缓存到 SQLite
-- [ ] 多模态支持：新增图片/OCR 解析能力
-- [ ] 多向量库适配：支持 Pinecone、Milvus 分布式向量库
-- [ ] 缓存机制：高频问题/检索结果本地缓存
-- [ ] A/B 测试：支持 GLM-4/文心一言/通义千问多模型对比
 
 ---
 
@@ -208,10 +199,6 @@ your-project/
 | 文档检索为空                              | 调整 Chunk Size（建议200），或上传更多相关文档，检查文档编码格式         |
 | 模型调用超时                              | 检查 API 密钥有效性，或降低 Retriever K 减少上下文长度                   |
 
----
-
-## 📄 开源协议
-本项目采用 **MIT License** 开源，允许商业/非商业使用、修改和分发，需保留原作者声明。
 
 ---
 
@@ -237,4 +224,4 @@ your-project/
 - 邮箱：telescope11@qq.com
 - GitHub：https://github.com/Telescope11
 
-🎉 欢迎使用 Advanced Self-RAG System，助力企业级知识库问答效率提升！
+🎉 欢迎使用 Advanced Self-RAG System，助力知识库问答效率提升！
